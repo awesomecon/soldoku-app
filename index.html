@@ -1,24 +1,424 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Privacy Policy</title>
-  <style>
-    body { 
-      font-family: Arial, sans-serif; 
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Soldoku</title>
+<style>
+  :root {
+    --bg: #f4f8ff;
+    --surface: #ffffff;
+    --ink: #10213d;
+    --muted: #4b607f;
+    --faint: #7183a0;
+    --line: #d7e2f2;
+    --accent: #246bce;
+    --accent-soft: #e8f1ff;
+    --highlight: #72b7ff;
+    --code-bg: #edf4ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Top bar */
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .top-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .brand-mark span {
+    background: var(--ink);
+    border-radius: 2px;
+  }
+  .brand-mark span:nth-child(2),
+  .brand-mark span:nth-child(4),
+  .brand-mark span:nth-child(6),
+  .brand-mark span:nth-child(8) {
+    background: var(--accent);
+  }
+  .brand-mark span:nth-child(5) {
+    background: var(--highlight);
+  }
+  .top-meta {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    color: var(--faint);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+  h1 {
+    font-family: "Georgia", serif;
+    font-size: clamp(38px, 7vw, 56px);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .lede {
+    font-size: 20px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0;
+  }
+
+  /* Meta row */
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+  }
+  .meta-row div { color: var(--muted); }
+  .meta-row strong { color: var(--ink); display: block; font-weight: 600; margin-bottom: 2px; }
+
+  /* Body */
+  .content {
+    padding: 48px 0 80px;
+  }
+
+  /* Quick nav */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 0 0 48px;
+  }
+  .toc-title {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 32px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+  .toc a {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Sections */
+  section {
+    margin-bottom: 48px;
+    scroll-margin-top: 80px;
+  }
+  h2 {
+    font-family: "Georgia", serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .sec-num {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  h3 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    margin: 28px 0 10px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+  strong { font-weight: 700; color: var(--ink); }
+
+  /* Pull quote / highlight */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 17px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Inline pill */
+  .pill {
+    display: inline-block;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--code-bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .pill.path { font-weight: 500; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding: 32px 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .foot-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer a { color: var(--ink); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    .hero { padding: 48px 0 32px; }
+    .toc ol { columns: 1; }
+    .meta-row { gap: 20px; }
+    h2 { font-size: 24px; }
+    .top-meta { display: none; }
+  }
+</style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p>This app does not collect, store, use, or share any personal data.</p>
-  <p>All functionality is performed locally on the user’s device. No analytics, cookies,
-    tracking technologies, advertising identifiers, or third-party SDKs are used.
-    No information is transmitted to external servers.</p>
-  <p>Any changes to this policy will be included in a future version of the app.</p>
-</body>
-</html>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      Soldoku
+    </div>
+    <div class="top-meta">Privacy Policy · v1.1</div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <div class="hero">
+    <p class="eyebrow">Privacy</p>
+    <h1>Your data stays <em>on your device.</em></h1>
+    <p class="lede">Soldoku is a single-player puzzle game. We don't run servers, we don't see who you are, and we don't know how you play. This page explains exactly what is — and isn't — happening behind the screen.</p>
+  </div>
+
+  <div class="meta-row">
+    <div><strong>Effective date</strong>July 2026</div>
+    <div><strong>Applies to</strong>Soldoku for iOS &amp; iPadOS</div>
+  </div>
+
+  <div class="content">
+
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#collect">Information we collect</a></li>
+        <li><a href="#stored">Information stored on your device</a></li>
+        <li><a href="#game-center">Game Center</a></li>
+        <li><a href="#analytics">Analytics, advertising &amp; tracking</a></li>
+        <li><a href="#purchases">In-app purchases</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#sharing">Sharing your results</a></li>
+        <li><a href="#internet">Internet connection</a></li>
+        <li><a href="#children">Children's privacy</a></li>
+        <li><a href="#deletion">Data deletion</a></li>
+      </ol>
+    </nav>
+
+    <section id="collect">
+      <h2><span class="sec-num">01</span> Information we collect</h2>
+      <p><strong>None.</strong> We collect no personal information whatsoever. Soldoku has no user accounts, no registration, and no login of our own.</p>
+    </section>
+
+    <section id="stored">
+      <h2><span class="sec-num">02</span> Information stored on your device</h2>
+      <p>Soldoku saves the following locally on your device so the game works between sessions. This data never leaves your device, is never sent to us, and is deleted when you delete the app:</p>
+      <ul>
+        <li><strong>Game progress</strong> — current puzzle, level progress, and hearts.</li>
+        <li><strong>Statistics</strong> — games played, wins, streaks, time played, hints used, and fastest solve times.</li>
+        <li><strong>Achievements</strong> you've unlocked.</li>
+        <li><strong>Your settings</strong> — theme, custom colors, font style, and gameplay preferences.</li>
+      </ul>
+    </section>
+
+    <section id="game-center">
+      <h2><span class="sec-num">03</span> Game Center</h2>
+      <p>Soldoku uses <strong>Apple Game Center</strong> to provide optional leaderboards. Game Center is an Apple service, and using it is entirely your choice.</p>
+
+      <h3>Signing in is optional</h3>
+      <p>If you decline, or aren't signed in to Game Center on your device, the entire game remains fully playable. Only the leaderboards are unavailable.</p>
+
+      <h3>If you are signed in</h3>
+      <p>Soldoku submits these gameplay scores to Apple's Game Center service: your highest level reached, your fastest completion times per difficulty, and your total wins per difficulty.</p>
+
+      <h3>What's shown to you</h3>
+      <p>Leaderboards display the Game Center nicknames and scores of other players, as provided by Apple.</p>
+
+      <div class="callout">
+        <p><strong>We never receive this data.</strong> Scores are sent from your device to Apple, not to us. We have no server, and we cannot access, export, or link your Game Center identity to anything.</p>
+      </div>
+
+      <p>Apple's handling of Game Center data is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</p>
+      <p>You can turn Game Center off at any time in <span class="pill path">Settings → Game Center</span> on your device.</p>
+    </section>
+
+    <section id="analytics">
+      <h2><span class="sec-num">04</span> Analytics, advertising &amp; tracking</h2>
+      <p>Soldoku contains <strong>no analytics, no advertising, no crash reporting, and no third-party SDKs of any kind.</strong> We do not track you across apps or websites, and the app does not use the App Tracking Transparency framework because there is nothing to track.</p>
+    </section>
+
+    <section id="purchases">
+      <h2><span class="sec-num">05</span> In-app purchases</h2>
+      <p>Soldoku is free and contains <strong>no in-app purchases, subscriptions, or paid content.</strong> We never ask for or handle payment information.</p>
+    </section>
+
+    <section id="permissions">
+      <h2><span class="sec-num">06</span> Permissions</h2>
+      <p>Soldoku requests <strong>no device permissions.</strong> It does not access your location, contacts, camera, microphone, photos, or health data.</p>
+      <p>Soldoku uses Apple's standard rating prompt (StoreKit) to occasionally ask if you'd like to rate the app. This is handled entirely by Apple and shares no data with us.</p>
+    </section>
+
+    <section id="sharing">
+      <h2><span class="sec-num">07</span> Sharing your results</h2>
+      <p>Soldoku lets you share an image of your results using the standard iOS share sheet. Where that image goes is entirely up to you — we are not involved and receive nothing.</p>
+    </section>
+
+    <section id="internet">
+      <h2><span class="sec-num">08</span> Internet connection</h2>
+      <p>Soldoku plays fully offline. The only feature that uses the internet is Game Center leaderboards, and only when you are signed in.</p>
+    </section>
+
+    <section id="children">
+      <h2><span class="sec-num">09</span> Children's privacy</h2>
+      <p>Soldoku is suitable for all ages and collects no data from anyone, including children under 13. We do not collect personal information from children because we do not collect personal information from any user.</p>
+    </section>
+
+    <section id="deletion">
+      <h2><span class="sec-num">10</span> Data deletion</h2>
+      <p>Because we hold no data about you, there is nothing for us to delete. Removing the app from your device erases all locally stored progress, statistics, and settings.</p>
+      <p>To remove Game Center scores, use <span class="pill path">Settings → Game Center</span> or contact Apple.</p>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div>© 2026 Soldoku. All rights reserved.</div>
+    <div><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll already handled by CSS; add active TOC highlight.
+  const links = document.querySelectorAll('.toc a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = '#' + e.target.id;
+          links.forEach(a => {
+            a.style.color = a.getAttribute('href') === id ? 'var(--accent)' : '';
+            a.style.borderBottomColor = a.getAttribute('href') === id ? 'var(--accent)' : 'transparent';
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70%
