@@ -276,7 +276,7 @@
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <div class="top-inner">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
@@ -422,4 +422,11 @@
           });
         }
       });
-    }, { rootMargin: '-20% 0px -70%
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.filter(Boolean).forEach(s => obs.observe(s));
+  }
+</script>
+
+</body>
+</html>
